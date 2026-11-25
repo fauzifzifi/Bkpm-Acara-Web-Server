@@ -1,0 +1,142 @@
+openapi: 3.0.0
+info:
+  title: API Sistem Informasi Akademik (MVC)
+  version: 1.0.0
+servers:
+  - url: http://localhost/si_akademik/public
+paths:
+  /login:
+    post:
+      summary: Autentikasi pengguna (AuthController::login)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username: { type: string }
+                password: { type: string }
+      responses:
+        '200':
+          description: Login berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string, example: Login berhasil }
+                  data:
+                    type: object
+                    properties:
+                      token: { type: string }
+                      role: { type: string, example: user }
+                  timestamp: { type: string, format: date-time }
+        '401':
+          description: Kredensial tidak valid
+  /register:
+    post:
+      summary: Registrasi pengguna baru (AuthController::register)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, email, password]
+              properties:
+                username: { type: string }
+                email: { type: string }
+                password: { type: string }
+      responses:
+        '201':
+          description: Registrasi berhasil
+        '400':
+          description: Field wajib belum diisi
+        '409':
+          description: Username atau email sudah terdaftar
+        '422':
+          description: Data tidak valid
+  /mahasiswa:
+    get:
+      summary: Mengambil data mahasiswa (MahasiswaController::index)
+      parameters:
+        - name: id
+          in: query
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Data berhasil diambil
+        '404':
+          description: Data tidak ditemukan
+    post:
+      summary: Menambahkan data mahasiswa (MahasiswaController::store)
+      security: [ { bearerAuth: [] } ]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nim, nama, prodi]
+              properties:
+                nim: { type: string, minLength: 9, maxLength: 9 }
+                nama: { type: string }
+                prodi: { type: string }
+      responses:
+        '201':
+          description: Data berhasil ditambahkan
+        '400':
+          description: Field wajib belum diisi
+        '401':
+          description: Token tidak ditemukan atau tidak valid
+        '422':
+          description: Format NIM tidak valid, harus 9 digit
+    put:
+      summary: Memperbarui data mahasiswa (MahasiswaController::update)
+      security: [ { bearerAuth: [] } ]
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema: { type: integer }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nim, nama, prodi]
+              properties:
+                nim: { type: string, minLength: 9, maxLength: 9 }
+                nama: { type: string }
+                prodi: { type: string }
+      responses:
+        '200':
+          description: Data berhasil diperbarui
+        '400':
+          description: Field wajib belum diisi
+        '401':
+          description: Token tidak ditemukan atau tidak valid
+        '404':
+          description: Data tidak ditemukan
+        '422':
+          description: Format NIM tidak valid, harus 9 digit
+    delete:
+      summary: Menghapus data mahasiswa (MahasiswaController::destroy)
+      security: [ { bearerAuth: [] } ]
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Data berhasil dihapus
+        '401':
+          description: Token tidak ditemukan atau tidak valid
+        '404':
+          description: Data tidak ditemukan
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

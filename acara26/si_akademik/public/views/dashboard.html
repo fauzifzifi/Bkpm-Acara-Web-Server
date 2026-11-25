@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - SI Akademik</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #1a73e8;
+        color: #fff;
+        padding: 12px 20px;
+        border-radius: 6px;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 20px;
+      }
+      #info-role {
+        font-size: 13px;
+        opacity: 0.85;
+      }
+      #btn-logout {
+        background: #fff;
+        color: #1a73e8;
+        border: none;
+        padding: 6px 14px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .stat-box {
+        display: inline-block;
+        background: #e8f0fe;
+        border-radius: 6px;
+        padding: 16px 32px;
+        margin: 20px 0;
+        text-align: center;
+      }
+      .stat-box .angka {
+        font-size: 36px;
+        font-weight: bold;
+        color: #1a73e8;
+      }
+      .stat-box .label {
+        font-size: 14px;
+        color: #555;
+      }
+      .aksi {
+        margin: 12px 0;
+      }
+      .aksi button {
+        margin-right: 8px;
+        padding: 7px 16px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      #btn-tambah {
+        background: #1a73e8;
+        color: #fff;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 8px 12px;
+        text-align: left;
+      }
+      th {
+        background: #f4f4f4;
+      }
+      .btn-ubah {
+        background: #f9a825;
+        color: #fff;
+        border: none;
+        padding: 4px 10px;
+        border-radius: 3px;
+        cursor: pointer;
+      }
+      .btn-hapus {
+        background: #e53935;
+        color: #fff;
+        border: none;
+        padding: 4px 10px;
+        border-radius: 3px;
+        cursor: pointer;
+      }
+      #status {
+        color: #666;
+        font-style: italic;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Dashboard SI Akademik</h1>
+      <div>
+        <span id="info-role"></span>
+        <button id="btn-logout">Logout</button>
+      </div>
+    </header>
+
+    <div class="stat-box">
+      <div class="angka" id="total-mahasiswa">-</div>
+      <div class="label">Total Mahasiswa</div>
+    </div>
+
+    <div class="aksi" id="aksi-admin" style="display: none">
+      <button id="btn-tambah">+ Tambah Mahasiswa</button>
+    </div>
+
+    <p id="status">Memuat data...</p>
+
+    <table id="tabel-mahasiswa">
+      <thead>
+        <tr>
+          <th>NIM</th>
+          <th>Nama</th>
+          <th>Program Studi</th>
+          <th>Foto</th>
+          <th id="kolom-aksi" style="display: none">Aksi</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>
