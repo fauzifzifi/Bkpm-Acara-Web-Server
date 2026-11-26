@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Mahasiswa - SI Akademik</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+      h1 {
+        color: #333;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 16px;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 8px 12px;
+        text-align: left;
+      }
+      th {
+        background: #f4f4f4;
+      }
+      #status {
+        color: #666;
+        font-style: italic;
+        margin-top: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Data Mahasiswa</h1>
+    <p id="status">Memuat data...</p>
+    <table id="tabel-mahasiswa">
+      <thead>
+        <tr>
+          <th>NIM</th>
+          <th>Nama</th>
+          <th>Program Studi</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <script src="app.js"></script>
+  </body>
+</html>
